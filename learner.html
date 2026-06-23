@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+
+<body>
+    <style>
+        .hero {
+            padding: 80px 0;
+        }
+
+        a:hover,
+        .active {
+            text-decoration: underline;
+
+        }
+
+        .hero-img {
+            position: relative;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+        }
+
+        .card-1 {
+            top: 20%;
+            left: -20px;
+        }
+
+        .card-2 {
+            bottom: 20%;
+            left: 0;
+        }
+
+        .card-3 {
+            top: 30%;
+            right: -20px;
+        }
+
+        .hover-card {
+            transition: transform 0.3s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .teacher-img {
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-hover {
+            transition: 0.4s;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+        }
+
+        .profile-btn {
+            border-radius: 30px;
+        }
+
+        /* Hover Rating & Course */
+
+        .rating-box,
+        .course-box {
+            opacity: 0;
+            transform: translateY(-15px);
+            transition: 0.4s;
+        }
+
+        .card:hover .rating-box,
+        .card:hover .course-box {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+
+
+
+        .title-line {
+            width: 70px;
+            height: 3px;
+            background: #4b57ff;
+            display: inline-block;
+            border-radius: 10px;
+            margin: 0 12px;
+        }
+
+        .testimonial-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: 0.4s;
+        }
+
+        .testimonial-box:hover {
+            transform: translateY(-8px);
+        }
+
+        .quote {
+            font-size: 55px;
+            color: #5d6dff;
+            line-height: 1;
+        }
+
+        .stars {
+            color: #ffb400;
+            font-size: 14px;
+        }
+
+        .profile {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4b57ff;
+        }
+    </style>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg  bg-primary">
+            <div class="container">
+                <h1 class="navbar-brand text-light">Learner</h1>
+                <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navs" type="button"
+                    aria-expanded="false" aria-controls="navs">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navs">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 mx-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light active">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light">Courses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light">Instrutors</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light">Pricing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light">Blog</a>
+                        </li>
+                        <li class="nav-item ">
+                            <div class="dropdown">
+                                <a class="btn btn-primary dropdown-toggle" href="#" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    More pages
+                                </a>
+
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Course details</a></li>
+                                    <li><a class="dropdown-item" href="#">course available</a></li>
+                                    <li><a class="dropdown-item" href="#">payment</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <div class="dropdown">
+                                <a class="btn btn-primary dropdown-toggle" href="#" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Dropdown
+                                </a>
+
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Dropdown1</a></li>
+                                    <li><a class="dropdown-item" href="#"> Dropdown2</a></li>
+                                    <li><a class="dropdown-item" href="#"> Dropdown3</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light">Contact</a>
+                        </li>
+
+                    </ul>
+                    <form class="d-flex">
+                        <button class="btn btn-primary rounded-pill text-bg-primary">Enroll Now</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+
+        <section data-aos="fade-up" class="hero">
+            <div class="container">
+                <div class="row align-items-center">
+
+
+                    <div class="col-lg-6 text-center text-lg-start ">
+                        <h1 class="fw-bold display-5 mb-4">
+                            Transform Your Future <br>
+                            with Expert-Led Online Courses
+                        </h1>
+
+                        <p class="text-muted mb-4">
+                            Discover thousands of high-quality courses designed by industry professionals. Learn at your
+                            own pace, gain in-demand skills, and advance your career from anywhere in the world.
+                        </p>
+
+                        <!-- STATS -->
+                        <div class="d-flex justify-content-center justify-content-lg-start gap-4 mb-4 flex-wrap">
+                            <div>
+                                <h4 class="fw-bold text-primary">50000</h4>
+                                <small class="text-muted">Students Enrolled</small>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold text-primary">1200</h4>
+                                <small class="text-muted">Expert Courses</small>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold text-primary">98%</h4>
+                                <small class="text-muted">Success Rate</small>
+                            </div>
+                        </div>
+                        <i class="ri-verified-badge-line p-3">Certifiacte programs</i>
+                        <i class="ri-edit-circle-line p-3">Lifr time access</i>
+                        <i class="ri-user-2-fill p-3">Expert</i>
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="col-lg-6 mt-5 mt-lg-0">
+                        <div class="hero-img text-center">
+                            <img src="https://bootstrapmade.com/content/demo/Learner/assets/img/education/courses-13.webp"
+                                class="img-fluid rounded-4 shadow" alt="student">
+
+                            <!-- Floating Cards -->
+                            <div class="floating-card card-1">
+                                💻 Web Development <br><small>2,450 Students</small>
+                            </div>
+
+                            <div class="floating-card card-2">
+                                📈 Digital Marketing <br><small>3,200 Students</small>
+                            </div>
+
+                            <div class="floating-card card-3">
+                                🎨 UI/UX Design <br><small>1,890 Students</small>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <div class="container py-5">
+            <center>
+
+                <div class="text-centerd mb-5">
+                    <h2 class="fw-bold">____Featured Course____</h2>
+                    <p class="text-muted">Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur
+                        velit</p>
+                </div>
+            </center>
+
+
+            <!-- GRID -->
+            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-3 g-4">
+
+                <!-- CARD 1 -->
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm d-flex flex-column hover-card">
+
+                        <!-- IMAGE -->
+                        <div class="position-relative">
+                            <img src="https://bootstrapmade.com/content/demo/Learner/assets/img/education/students-9.webp"
+                                class="card-img-top">
+
+                            <span class="badge bg-primary position-absolute top-0 start-0 m-2">FEATURED</span>
+                            <span class="badge bg-dark position-absolute top-0 end-0 m-2">$149</span>
+                        </div>
+
+                        <!-- BODY -->
+                        <div class="card-body d-flex flex-column">
+
+                            <!-- TAGS -->
+                            <div class="mb-2">
+                                <span class="badge bg-light text-primary">Beginner</span>
+                                <span class="badge bg-light text-secondary">8 Weeks</span>
+                            </div>
+
+                            <h5 class="fw-bold">Digital Marketing Fundamentals</h5>
+
+                            <p class="text-muted small">
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod tempor
+                                incididunt.
+                            </p>
+
+
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <img src="https://i.pravatar.cc/40" class="rounded-circle" width="40">
+                                <div>
+                                    <div class="fw-semibold small">Sarah Johnson</div>
+                                    <div class="text-muted small">Marketing Expert</div>
+                                </div>
+                            </div>
+
+                            <!-- RATING + STUDENTS -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="text-warning small">
+                                    ★★★★★ <span class="text-muted">(4.5)</span>
+                                </div>
+                                <div class="text-muted small">
+                                    👥 342 students
+                                </div>
+                            </div>
+
+
+                            <a href="#" class="btn btn-primary mt-auto w-100 rounded-pill">
+                                Enroll Now
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm d-flex flex-column hover-card">
+
+                        <div class="position-relative">
+                            <img src="https://bootstrapmade.com/content/demo/Learner/assets/img/education/campus-4.webp"
+                                class="card-img-top">
+
+                            <span class="badge bg-success position-absolute top-0 start-0 m-2">NEW</span>
+                            <span class="badge bg-dark position-absolute top-0 end-0 m-2">$89</span>
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="mb-2">
+                                <span class="badge bg-light text-primary">Intermediate</span>
+                                <span class="badge bg-light text-secondary">6 Weeks</span>
+                            </div>
+
+                            <h5 class="fw-bold">Web Development with JavaScript</h5>
+
+                            <p class="text-muted small">
+                                Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip.
+                            </p>
+
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <img src="https://i.pravatar.cc/41" class="rounded-circle" width="40">
+                                <div>
+                                    <div class="fw-semibold small">Michael Chen</div>
+                                    <div class="text-muted small">Full Stack Developer</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="text-warning small">
+                                    ★★★★★ <span class="text-muted">(5.0)</span>
+                                </div>
+                                <div class="text-muted small">
+                                    👥 156 students
+                                </div>
+                            </div>
+
+                            <a href="#" class="btn btn-primary mt-auto w-100 rounded-pill">
+                                Enroll Now
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm d-flex flex-column hover-card">
+
+                        <div class="position-relative">
+                            <img src="https://bootstrapmade.com/content/demo/Learner/assets/img/education/students-7.webp"
+                                class="card-img-top">
+
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">CERTIFICATE</span>
+                            <span class="badge bg-dark position-absolute top-0 end-0 m-2">Free</span>
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="mb-2">
+                                <span class="badge bg-light text-primary">Beginner</span>
+                                <span class="badge bg-light text-secondary">4 Weeks</span>
+                            </div>
+
+                            <h5 class="fw-bold">Introduction to Data Science</h5>
+
+                            <p class="text-muted small">
+                                Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt.
+                            </p>
+
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <img src="https://i.pravatar.cc/42" class="rounded-circle" width="40">
+                                <div>
+                                    <div class="fw-semibold small">Dr. Emily Watson</div>
+                                    <div class="text-muted small">Data Scientist</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="text-warning small">
+                                    ★★★★☆ <span class="text-muted">(4.2)</span>
+                                </div>
+                                <div class="text-muted small">
+                                    👥 789 students
+                                </div>
+                            </div>
+
+                            <a href="#" class="btn btn-primary mt-auto w-100 rounded-pill">
+                                Enroll Now
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+        <div class="d-flex justify-content-center mt-auto">
+            <button class=" btn btn-lg btn-white text-primary border-primary rounded-pill ">View More</button>
+
+        </div>
+
+
+        <div data-aos="fade-up" class="container py-5">
+
+            <!-- TITLE -->
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">____Course Categories____</h2>
+                <p class="text-muted">
+                    Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
+                </p>
+            </div>
+
+            <!-- GRID -->
+            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-6 row-cols-xl-6 g-4 text-center">
+
+                <!-- ITEM -->
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            💻
+                        </div>
+                        <h6 class="fw-semibold">Computer Science</h6>
+                        <small class="text-muted">24 Courses</small>
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            💼
+                        </div>
+                        <h6 class="fw-semibold">Business</h6>
+                        <small class="text-muted">18 Courses</small>
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            🎨
+                        </div>
+                        <h6 class="fw-semibold">Design</h6>
+                        <small class="text-muted">15 Courses</small>
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            ❤️
+                        </div>
+                        <h6 class="fw-semibold">Health</h6>
+                        <small class="text-muted">12 Courses</small>
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            🌍
+                        </div>
+                        <h6 class="fw-semibold">Languages</h6>
+                        <small class="text-muted">21 Courses</small>
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            ⚙️
+                        </div>
+                        <h6 class="fw-semibold">Engineering</h6>
+                        <small class="text-muted">22 Courses</small>
+                    </div>
+                </div>
+
+                <!-- ROW 2 (continues automatically) -->
+
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-pink text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            📢
+                        </div>
+                        <h6 class="fw-semibold">Marketing</h6>
+                        <small class="text-muted">19 Courses</small>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-teal text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            💰
+                        </div>
+                        <h6 class="fw-semibold">Finance</h6>
+                        <small class="text-muted">14 Courses</small>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            📷
+                        </div>
+                        <h6 class="fw-semibold">Photography</h6>
+                        <small class="text-muted">11 Courses</small>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            🎵
+                        </div>
+                        <h6 class="fw-semibold">Music</h6>
+                        <small class="text-muted">13 Courses</small>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-indigo text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            ⚙️
+                        </div>
+                        <h6 class="fw-semibold">Engineering</h6>
+                        <small class="text-muted">22 Courses</small>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+                            style="width:70px;height:70px;">
+                            ⚖️
+                        </div>
+                        <h6 class="fw-semibold">Law</h6>
+                        <small class="text-muted">9 Courses</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bg-light">
+
+            <div class="container py-5">
+                <center>
+                    <div>
+                        <h1 class="">____Featured Instructors____</h1>
+                        <p class="text-muted">Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
+                            consectetur velit</p>
+                    </div>
+                </center>
+
+                <div class="row g-4 mt-3">
+
+                    <!-- CARD 1 -->
+                    <div class="col-lg-3 col-md-6 col-12">
+
+                        <div class="card h-100 border-0 shadow rounded-4 overflow-hidden card-hover">
+
+                            <!-- IMAGE -->
+                            <div class="position-relative overflow-hidden">
+
+                                <img src="https://bootstrapmade.com/content/demo/Learner/assets/img/education/teacher-2.webp"
+                                    class="card-img-top teacher-img" alt="teacher">
+
+                                <!-- Rating -->
+                                <div class="position-absolute top-0 start-0 m-3
+                        bg-white rounded-pill px-3 py-2 shadow rating-box">
+
+
+                                    <span class="fw-bold ms-2">4.8</span>
+                                </div>
+
+                                <!-- Courses -->
+                                <div class="position-absolute top-0 end-0 m-3
+                        bg-primary text-white rounded-pill
+                        px-3 py-2 shadow course-box">
+
+                                    <i class="bi bi-play-circle-fill"></i>
+                                    18 Courses
+                                </div>
+
+                            </div>
+
+                            <!-- BODY -->
+                            <div class="card-body d-flex flex-column">
+
+                                <h4 class="fw-bold">Sarah Johnson</h4>
+
+                                <p class="text-primary fw-semibold text-uppercase small">
+                                    Web Development
+                                </p>
+
+                                <p class="text-secondary">
+                                    Nulla facilisi morbi tempus iaculis urna id volutpat lacus laoreet.
+                                </p>
+
+                                <!-- Stats -->
+                                <div class="row text-center my-3">
+
+                                    <div class="col-6">
+                                        <h5 class="fw-bold">2.1k</h5>
+                                        <small class="text-muted">Students</small>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <h5 class="fw-bold">4.8</h5>
+                                        <small class="text-muted">Rating</small>
+                                    </div>
+
+                                </div>
+
+                                <!-- Bottom -->
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+
+                                    <button class="btn btn-primary profile-btn px-4">
+                                        View Profile
+                                    </button>
+
+                                    <div>
+                                        <i class="bi bi-linkedin me-2 text-secondary"></i>
+                                        <i class="bi bi-twitter text-secondary"></i>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="col-lg-3 col-md-6 col-12">
+
+                        <div class="card h-100 border-0 shadow rounded-4 overflow-hidden card-hover">
+
+                            <div class="position-relative overflow-hidden">
+
+                                <img src="https://bootstrapmade.com/content/demo/Learner/assets/img/education/teacher-7.webp"
+                                    class="card-img-top teacher-img" alt="teacher">
+
+                                <div class="position-absolute top-0 start-0 m-3
+                        bg-white rounded-pill px-3 py-2 shadow rating-box">
+
+                                    <span class="fw-bold">4.9</span>
+                                </div>
+
+                                <div class="position-absolute top-0 end-0 m-3
+                        bg-primary text-white rounded-pill
+                        px-3 py-2 shadow course-box">
+
+                                    <i class="bi bi-play-circle-fill"></i>
+                                    25 Courses
+                                </div>
+
+                            </div>
+
+                            <div class="card-body d-flex flex-column">
+
+                                <h4 class="fw-bold">Michael Chen</h4>
+
+                                <p class="text-primary fw-semibold text-uppercase small">
+                                    Data Science
+                                </p>
+
+                                <p class="text-secondary">
+                                    Suspendisse potenti nullam ac tortor vitae purus faucibus.
+                                </p>
+
+                                <div class="row text-center my-3">
+
+                                    <div class="col-6">
+                                        <h5 class="fw-bold">3.5k</h5>
+                                        <small class="text-muted">Students</small>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <h5 class="fw-bold">4.9</h5>
+                                        <small class="text-muted">Rating</small>
+                                    </div>
+
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+
+                                    <button class="btn btn-primary profile-btn px-4">
+                                        View Profile
+                                    </button>
+
+                                    <div>
+                                        <i class="bi bi-github me-2 text-secondary"></i>
+                                        <i class="bi bi-linkedin text-secondary"></i>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- CARD 3 -->
+                    <div class="col-lg-3 col-md-6 col-12">
+
+                        <div class="card h-100 border-0 shadow rounded-4 overflow-hidden card-hover">
+
+                            <div class="position-relative overflow-hidden">
+
+                                <img src="https://bootstrapmade.com/content/demo/Learner/assets/img/education/teacher-4.webp"
+                                    class="card-img-top teacher-img" alt="teacher">
+
+                                <div class="position-absolute top-0 start-0 m-3
+                        bg-white rounded-pill px-3 py-2 shadow rating-box">
+
+                                    <span class="fw-bold">4.6</span>
+                                </div>
+
+                                <div class="position-absolute top-0 end-0 m-3
+                        bg-primary text-white rounded-pill
+                        px-3 py-2 shadow course-box">
+
+                                    <i class="bi bi-play-circle-fill"></i>
+                                    12 Courses
+                                </div>
+
+                            </div>
+
+                            <div class="card-body d-flex flex-column">
+
+                                <h4 class="fw-bold">Amanda Rodriguez</h4>
+
+                                <p class="text-primary fw-semibold text-uppercase small">
+                                    UX Design
+                                </p>
+
+                                <p class="text-secondary">
+                                    Pellentesque habitant morbi tristique senectus et netus.
+                                </p>
+
+                                <div class="row text-center my-3">
+
+                                    <div class="col-6">
+                                        <h5 class="fw-bold">1.8k</h5>
+                                        <small class="text-muted">Students</small>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <h5 class="fw-bold">4.6</h5>
+                                        <small class="text-muted">Rating</small>
+                                    </div>
+
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+
+                                    <button class="btn btn-primary profile-btn px-4">
+                                        View Profile
+                                    </button>
+
+                                    <div>
+                                        <i class="bi bi-dribbble me-2 text-secondary"></i>
+                                        <i class="bi bi-behance text-secondary"></i>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- CARD 4 -->
+                    <div class="col-lg-3 col-md-6 col-12">
+
+                        <div class="card h-100 border-0 shadow rounded-4 overflow-hidden card-hover">
+
+                            <div class="position-relative overflow-hidden">
+
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800"
+                                    class="card-img-top teacher-img" alt="teacher">
+
+                                <div class="position-absolute top-0 start-0 m-3
+                        bg-white rounded-pill px-3 py-2 shadow rating-box">
+
+                                    <span class="fw-bold">4.7</span>
+                                </div>
+
+                                <div class="position-absolute top-0 end-0 m-3
+                        bg-primary text-white rounded-pill
+                        px-3 py-2 shadow course-box">
+
+                                    <i class="bi bi-play-circle-fill"></i>
+                                    20 Courses
+                                </div>
+
+                            </div>
+
+                            <div class="card-body d-flex flex-column">
+
+                                <h4 class="fw-bold">David Thompson</h4>
+
+                                <p class="text-primary fw-semibold text-uppercase small">
+                                    Digital Marketing
+                                </p>
+
+                                <p class="text-secondary">
+                                    Vivamus magna justo lacinia eget consectetur sed convallis.
+                                </p>
+
+                                <div class="row text-center my-3">
+
+                                    <div class="col-6">
+                                        <h5 class="fw-bold">2.9k</h5>
+                                        <small class="text-muted">Students</small>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <h5 class="fw-bold">4.7</h5>
+                                        <small class="text-muted">Rating</small>
+                                    </div>
+
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+
+                                    <button class="btn btn-primary profile-btn px-4">
+                                        View Profile
+                                    </button>
+
+                                    <div>
+                                        <i class="bi bi-instagram me-2 text-secondary"></i>
+                                        <i class="bi bi-facebook text-secondary"></i>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <section class="py-5">
+
+                <div class="container">
+
+                    <!-- Heading -->
+                    <div class="text-center mb-5">
+
+                        <div class="d-flex justify-content-center align-items-center mb-3">
+                            <span class="title-line"></span>
+
+                            <h2 class="fw-bold m-0">Testimonials</h2>
+
+                            <span class="title-line"></span>
+                        </div>
+
+                        <p class="text-muted">
+                            Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
+                        </p>
+
+                    </div>
+
+                    <!-- First Row -->
+                    <div class="row g-4 mb-4">
+
+                        <!-- Card 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="testimonial-box">
+
+                                <div class="quote">"</div>
+
+                                <div class="stars mb-3">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+
+                                <p class="text-muted">
+                                    Pellentesque ipsum id orci porta dapibus.
+                                    Vivamus magna justo, lacinia eget consectetur.
+                                </p>
+
+                                <h5 class="fw-bold mt-4">The New York Times</h5>
+
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="testimonial-box">
+
+                                <div class="quote">"</div>
+
+                                <div class="stars mb-3">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </div>
+
+                                <p class="text-muted">
+                                    Curabitur non nulla sit amet nisl tempus convallis quis ac lectus.
+                                </p>
+
+                                <h5 class="fw-bold mt-4">Washington Post</h5>
+
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6 mx-md-auto">
+                            <div class="testimonial-box">
+
+                                <div class="quote">"</div>
+
+                                <div class="stars mb-3">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+
+                                <p class="text-muted">
+                                    Mauris blandit aliquet elit eget tincidunt nibh pulvinar a.
+                                </p>
+
+                                <h5 class="fw-bold mt-4">The Guardian</h5>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Second Row Slider -->
+                    <div id="testimonialSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2500">
+
+                        <!-- Slider Content -->
+                        <div class="carousel-inner">
+
+                            <!-- Slide 1 -->
+                            <div class="carousel-item active">
+
+                                <div class="row g-4">
+
+                                    <!-- Card -->
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="testimonial-box">
+
+                                            <div class="stars mb-3">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                            </div>
+
+                                            <p class="text-muted">
+                                                Curabitur arcu erat accumsan id imperdiet et porttitor at sem.
+                                            </p>
+
+                                            <div class="d-flex align-items-center mt-4">
+
+                                                <img src="https://randomuser.me/api/portraits/men/32.jpg"
+                                                    class="profile me-3">
+
+                                                <div>
+                                                    <h6 class="fw-bold m-0">Michael Johnson</h6>
+                                                    <small class="text-muted">Sci-Fi Blogger</small>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <!-- Card -->
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="testimonial-box">
+
+                                            <div class="stars mb-3">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-half"></i>
+                                            </div>
+
+                                            <p class="text-muted">
+                                                Quisque velit nisi pretium ut lacinia in elementum id enim.
+                                            </p>
+
+                                            <div class="d-flex align-items-center mt-4">
+
+                                                <img src="https://randomuser.me/api/portraits/women/44.jpg"
+                                                    class="profile me-3">
+
+                                                <div>
+                                                    <h6 class="fw-bold m-0">Emily Davis</h6>
+                                                    <small class="text-muted">Book Club President</small>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <!-- Card -->
+                                    <div class="col-lg-4 col-md-6 mx-md-auto">
+                                        <div class="testimonial-box">
+
+                                            <div class="stars mb-3">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                            </div>
+
+                                            <p class="text-muted">
+                                                Mauris blandit aliquet elit eget tincidunt nibh pulvinar a.
+                                            </p>
+
+                                            <div class="d-flex align-items-center mt-4">
+
+                                                <img src="https://randomuser.me/api/portraits/men/75.jpg"
+                                                    class="profile me-3">
+
+                                                <div>
+                                                    <h6 class="fw-bold m-0">Robert Wilson</h6>
+                                                    <small class="text-muted">Literary Reviewer</small>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="carousel-item">
+
+                                <div class="row g-4">
+
+                                    <!-- Card -->
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="testimonial-box">
+
+                                            <div class="stars mb-3">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                            </div>
+
+                                            <p class="text-muted">
+                                                Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui.
+                                            </p>
+
+                                            <div class="d-flex align-items-center mt-4">
+
+                                                <img src="https://randomuser.me/api/portraits/women/65.jpg"
+                                                    class="profile me-3">
+
+                                                <div>
+                                                    <h6 class="fw-bold m-0">Sophia Lee</h6>
+                                                    <small class="text-muted">UI Designer</small>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <!-- Card -->
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="testimonial-box">
+
+                                            <div class="stars mb-3">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-half"></i>
+                                            </div>
+
+                                            <p class="text-muted">
+                                                Donec sollicitudin molestie malesuada curabitur non nulla.
+                                            </p>
+
+                                            <div class="d-flex align-items-center mt-4">
+
+                                                <img src="https://randomuser.me/api/portraits/men/55.jpg"
+                                                    class="profile me-3">
+
+                                                <div>
+                                                    <h6 class="fw-bold m-0">David Brown</h6>
+                                                    <small class="text-muted">Web Developer</small>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <!-- Card -->
+                                    <div class="col-lg-4 col-md-6 mx-md-auto">
+                                        <div class="testimonial-box">
+
+                                            <div class="stars mb-3">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                            </div>
+
+                                            <p class="text-muted">
+                                                Nulla porttitor accumsan tincidunt praesent sapien massa.
+                                            </p>
+
+                                            <div class="d-flex align-items-center mt-4">
+
+                                                <img src="https://randomuser.me/api/portraits/women/22.jpg"
+                                                    class="profile me-3">
+
+                                                <div>
+                                                    <h6 class="fw-bold m-0">Jessica White</h6>
+                                                    <small class="text-muted">Content Writer</small>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Dots -->
+                        <div class="carousel-indicators position-static mt-4">
+
+                            <button type="button" data-bs-target="#testimonialSlider" data-bs-slide-to="0"
+                                class="active">
+                            </button>
+
+                            <button type="button" data-bs-target="#testimonialSlider" data-bs-slide-to="1">
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+            <script>
+                AOS.init();
+            </script>
+        </div>
+
+</html>
+</body>
+
+</html>
